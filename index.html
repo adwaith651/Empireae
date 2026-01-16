@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empireae – IT Services</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif;}
+body{background:#000;color:#fff;overflow-x:hidden;}
+
+/* ================= HERO SECTION ================= */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 7%;
+    position:relative;
+    overflow:hidden;
+    background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.85)),
+        url("hero-bg.jpg") no-repeat center center/cover;
+}
+
+/* Moving glow light */
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 70% 40%, rgba(0,200,255,0.35), transparent 45%);
+    animation:glowMove 6s ease-in-out infinite alternate;
+    z-index:1;
+}
+
+@keyframes glowMove{
+    from{transform:translateX(-40px);}
+    to{transform:translateX(40px);}
+}
+
+/* Light streaks */
+.streak{
+    position:absolute;
+    width:300px;
+    height:2px;
+    background:linear-gradient(90deg,transparent,rgba(0,200,255,0.9),transparent);
+    animation:streakMove 3s linear infinite;
+    z-index:1;
+}
+.streak1{top:20%;left:-30%;}
+.streak2{top:55%;left:-40%;animation-delay:1s;}
+.streak3{top:75%;left:-35%;animation-delay:2s;}
+
+@keyframes streakMove{
+    to{transform:translateX(220%);}
+}
+
+/* ================= NAVBAR ================= */
+.cinematic-nav{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:80px;
+    padding:0 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    z-index:10;
+}
+
+.nav-left img{
+    height:100px;
+    border-radius:50%;
+    margin-top:30px;
+    filter:drop-shadow(0 0 12px rgba(0,220,255,0.8));
+}
+
+.nav-center{
+    display:flex;
+    gap:60px;
+}
+
+.nav-center a{
+    text-decoration:none;
+    color:#e8faff;
+    font-weight:600;
+    position:relative;
+    transition:0.3s ease;
+}
+
+.nav-center a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0%;
+    height:2px;
+    background:linear-gradient(90deg,#00eaff,#0066ff);
+    transition:0.3s ease;
+}
+
+.nav-center a:hover::after{width:100%;}
+.nav-center a:hover{color:#00eaff;}
+
+/* ================= HERO CONTENT ================= */
+.hero-content{
+    max-width:560px;
+    position:relative;
+    z-index:2;
+}
+
+.hero-content h1{
+    font-size:3.8rem;
+    line-height:1.1;
+    margin-bottom:18px;
+    background:linear-gradient(90deg,#ffffff,#00eaff,#ffffff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-content p{
+    font-size:1.1rem;
+    color:#cfefff;
+    margin-bottom:35px;
+}
+
+.buttons{
+    display:flex;
+    gap:18px;
+}
+
+.btn{
+    padding:15px 36px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:700;
+    transition:0.3s ease;
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,#00eaff,#0066ff);
+    color:#fff;
+    box-shadow:0 0 30px rgba(0,150,255,0.9);
+}
+
+.btn-primary:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 50px rgba(0,150,255,1);
+}
+
+.btn-outline{
+    border:2px solid #00eaff;
+    color:#00eaff;
+}
+
+.btn-outline:hover{background:#00eaff;color:#001f2f;}
+
+/* ================= CINEMATIC CIRCLE ================= */
+.gsap-cinematic{
+    width:360px;
+    height:360px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(0,220,255,0.35), rgba(0,0,0,0.95));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    box-shadow:0 0 150px rgba(0,220,255,1);
+    overflow:hidden;
+    z-index:2;
+}
+
+.gsap-cinematic::before{
+    content:'';
+    position:absolute;
+    inset:-25px;
+    border-radius:50%;
+    border:2px solid rgba(0,220,255,0.6);
+    animation:spin 10s linear infinite;
+}
+
+.gsap-cinematic::after{
+    content:'';
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
+    animation:lightSweep 4s linear infinite;
+}
+
+.gsap-cinematic img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50%;
+    filter:drop-shadow(0 0 40px rgba(0,220,255,0.9));
+}
+
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes lightSweep{
+    from{transform:translate(-50%,-50%);}
+    to{transform:translate(50%,50%);}
+}
+
+/* ================= SERVICES SECTION ================= */
+.services-section{
+    padding:100px 7%;
+    background:radial-gradient(circle at top, #00131f, #000);
+    text-align:center;
+}
+
+.services-title{
+    font-size:3rem;
+    margin-bottom:10px;
+    background:linear-gradient(90deg,#00eaff,#ffffff,#00eaff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.services-sub{
+    color:#9fdfff;
+    margin-bottom:60px;
+}
+
+.services-cards{
+    display:flex;
+    gap:35px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+/* ================= SERVICE CARD ================= */
+.service-card{
+    width:300px;
+    padding:40px 30px;
+    border-radius:22px;
+    background:rgba(255,255,255,0.04);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(0,234,255,0.2);
+    box-shadow:0 0 40px rgba(0,234,255,0.15);
+    transition:0.4s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.service-card::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    border-radius:22px;
+    background:linear-gradient(120deg,transparent,#00eaff,transparent);
+    opacity:0;
+    transition:0.4s;
+}
+
+.service-card:hover::before{
+    opacity:1;
+    animation:glowBorder 1.5s linear infinite;
+}
+
+@keyframes glowBorder{
+    from{transform:translateX(-100%);}
+    to{transform:translateX(100%);}
+}
+
+.service-card:hover{
+    transform:translateY(-18px) scale(1.03);
+    box-shadow:0 0 70px rgba(0,234,255,0.6);
+}
+
+.icon-circle{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    margin:0 auto 25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    color:#001f2f;
+    background:linear-gradient(135deg,#00eaff,#0066ff);
+    box-shadow:0 0 25px rgba(0,234,255,0.9);
+}
+
+.service-card h3{
+    margin-bottom:12px;
+    font-size:1.4rem;
+    color:#ffffff;
+}
+
+.service-card p{
+    font-size:0.95rem;
+    color:#cfefff;
+    line-height:1.6;
+}
+
+/* Responsive */
+@media(max-width:900px){
+    .hero{flex-direction:column;text-align:center;}
+    .nav-center{display:none;}
+    .gsap-cinematic{margin-top:50px;}
+    .service-card{width:100%;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+
+    <!-- NAVBAR -->
+    <nav class="cinematic-nav">
+        <div class="nav-left">
+            <img src="image\ChatGPT_Image_Jan_14__2026__11_34_15_AM-removebg-preview.png" alt="Empireae Logo">
+        </div>
+
+        <div class="nav-center">
+            <a href="#">Home</a>
+            <a href="#">Services</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+    </nav>
+
+    <div class="streak streak1"></div>
+    <div class="streak streak2"></div>
+    <div class="streak streak3"></div>
+
+    <div class="hero-content">
+        <h1>Smart Solutions. Powerful Technology.</h1>
+        <p>We build high-performance websites, applications and digital systems that elevate your business.</p>
+        <div class="buttons">
+            <a href="#" class="btn btn-primary">Our Services</a>
+            <a href="#" class="btn btn-outline">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- CINEMATIC CIRCLE IMAGE -->
+    <div class="gsap-cinematic">
+        <img src="image\Gemini_Generated_Image_jjl94ijjl94ijjl9.png" alt="IT Services" id="cinematicProduct">
+    </div>
+
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services-section">
+    <h2 class="services-title">Our Premium Services</h2>
+    <p class="services-sub">High-end solutions crafted to elevate your brand</p>
+
+    <div class="services-cards">
+
+        <div class="service-card">
+            <div class="icon-circle">💻</div>
+            <h3>Web Development</h3>
+            <p>Ultra-fast, responsive and visually stunning websites built for performance and conversions.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon-circle">📱</div>
+            <h3>App Development</h3>
+            <p>Powerful Android & iOS applications with smooth UI and flawless user experience.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon-circle">🚀</div>
+            <h3>Digital Marketing</h3>
+            <p>Branding, SEO & paid campaigns that drive traffic, leads and explosive growth.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script>
+gsap.fromTo("#cinematicProduct",
+    { scale:0.3, opacity:0, rotation:-60 },
+    { scale:1, opacity:1, rotation:0, duration:1.6, ease:"power4.out" }
+);
+
+gsap.to("#cinematicProduct", {
+    y: -15,
+    repeat: -1,
+    yoyo: true,
+    duration: 2.2,
+    ease: "sine.inOut"
+});
+</script>
+
+</body>
+</html>
